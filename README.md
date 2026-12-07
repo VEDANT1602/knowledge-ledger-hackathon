@@ -33,26 +33,22 @@ Structured questions use deterministic matching and formatting. Bounded prose ru
 
 ## Run locally
 
-Use Python 3.11. Keep the checkout and organizer kit in adjacent folders; short paths avoid Windows extraction limits:
+The public checkout runs on Python 3.11. From the repository root:
 
-```text
-workspace/
-  knowledge-ledger/   # this repository
-  organizer-kit/      # the private participant kit
+```sh
+python -m unittest discover -s tests -v
 ```
 
-From the repository, create a clean environment and install the declared requirements:
+One regression ingests two invented certificate pages. Querying June 25 returns the June APY of 3.25%. Asking for the latest snapshot returns July's 3.75%. Both responses must cite the matching snapshot. [Two-snapshot regression](tests/test_regressions.py)
 
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+### Participant kit checks
+
+For the organizer's smoke test, benchmark and evaluator, place your private kit in `../organizer-kit` beside this checkout. The public regression suite above uses its own fixtures.
+
+```sh
 python scripts/smoke.py --kit ../organizer-kit
 python scripts/benchmark.py --kit ../organizer-kit
 ```
-
-On macOS or Linux, create the environment with `python3.11 -m venv .venv` and activate it with `source .venv/bin/activate`.
 
 From the organizer kit folder, run the unchanged official evaluator:
 
